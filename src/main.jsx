@@ -93,9 +93,17 @@ function CredentialCard({ position, label, title, detail, Icon }) {
     </div>
   );
 }
+const academicMilestones = [
+  ["2007", "Lecturer"],
+  ["2011", "Senior Lecturer"],
+  ["2016", "Associate Professor"],
+  ["2020", "Professor"],
+];
+
 function Hero() {
+  const [paused, setPaused] = React.useState(false);
   return (
-    <section className="hero" aria-labelledby="name">
+    <section className="hero" data-paused={paused} aria-labelledby="name">
       <div className="kicker">
         <i /> Professor of Geomatic Engineering
       </div>
@@ -106,7 +114,10 @@ function Hero() {
         <MapPin size={14} /> University of Mines and Technology · Tarkwa, Ghana
       </p>
       <div className="scene">
-        <div className="rings" aria-hidden="true" />
+        <div className="survey-field" aria-hidden="true">
+          <div className="rings" />
+          <div className="survey-sweep" />
+        </div>
         <img
           className="portrait"
           src="/portrait.webp"
@@ -117,6 +128,23 @@ function Hero() {
         {credentials.map((item) => (
           <CredentialCard key={item.label} {...item} />
         ))}
+      </div>
+      <div className="career-track">
+        <ol aria-label="Academic career milestones">
+          {academicMilestones.map(([year, role], index) => (
+            <li key={year} style={{ "--phase": index * 4 + "s" }}>
+              <time>{year}</time>
+              <span>{role}</span>
+            </li>
+          ))}
+        </ol>
+        <button
+          className="motion-toggle"
+          type="button"
+          onClick={() => setPaused(!paused)}
+        >
+          {paused ? "Resume motion" : "Pause motion"}
+        </button>
       </div>
       <a className="explore" href="#profile">
         <ArrowDown size={14} /> Explore his profile

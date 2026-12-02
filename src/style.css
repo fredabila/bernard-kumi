@@ -146,18 +146,123 @@ em {
   display: block;
   mask-image: linear-gradient(to bottom, black 78%, transparent 100%);
 }
-.rings {
+.survey-field {
   position: absolute;
   inset: 0 -10%;
   z-index: -1;
-  opacity: 0.6;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 76%);
+}
+@property --survey-offset {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+.rings,
+.survey-sweep {
+  position: absolute;
+  inset: 0;
+}
+.rings {
   background: repeating-radial-gradient(
-    ellipse at 50% 90%,
-    transparent 0 31px,
-    #bb985b55 32px,
-    transparent 33px 54px
+    ellipse at center,
+    transparent calc(var(--survey-offset) - 44px),
+    transparent calc(var(--survey-offset) - 2px),
+    #b38b49a1 calc(var(--survey-offset) - 1px),
+    transparent var(--survey-offset)
   );
-  mask-image: linear-gradient(90deg, transparent, #000 26% 74%, transparent);
+  animation: survey-contours 8s linear infinite;
+}
+@keyframes survey-contours {
+  to {
+    --survey-offset: 44px;
+  }
+}
+.survey-sweep {
+  inset: -100%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 312deg,
+    #c0903514 348deg,
+    #ae822c70 359.7deg,
+    transparent 360deg
+  );
+  animation: survey-turn 16s linear infinite;
+}
+@keyframes survey-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.career-track {
+  max-width: 720px;
+  margin: 20px auto 8px;
+  padding: 0 20px;
+}
+.career-track ol {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 0;
+  list-style: none;
+}
+.career-track li {
+  position: relative;
+  border-top: 1px solid #c7b589;
+  padding: 12px 3px 0;
+}
+.career-track li::before {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  left: calc(50% - 4px);
+  top: -4px;
+  border-radius: 50%;
+  background: #a98442;
+  animation: survey-station 16s linear var(--phase) infinite;
+}
+@keyframes survey-station {
+  0%,
+  22% {
+    background: #79551c;
+    box-shadow: 0 0 0 5px #af883e37;
+  }
+  25%,
+  100% {
+    background: #a98442;
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+.career-track time {
+  display: block;
+  color: var(--gold);
+  font-weight: 650;
+  font-size: 13px;
+}
+.career-track li span {
+  font: clamp(15px, 2vw, 20px) var(--serif);
+}
+.motion-toggle {
+  background: var(--paper);
+  color: var(--gold);
+  border: 1px solid var(--line);
+  padding: 6px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+.hero[data-paused="true"] *,
+.hero[data-paused="true"] *::before {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .survey-field *,
+  .career-track li::before {
+    animation: none;
+  }
+  .motion-toggle {
+    display: none;
+  }
 }
 .card {
   position: absolute;
