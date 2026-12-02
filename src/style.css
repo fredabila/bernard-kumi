@@ -243,35 +243,28 @@ em {
 .career-track li span {
   font: clamp(15px, 2vw, 20px) var(--serif);
 }
-.motion-toggle {
-  background: var(--paper);
-  color: var(--gold);
-  border: 1px solid var(--line);
-  padding: 6px 12px;
-  border-radius: 20px;
-  cursor: pointer;
-}
-.hero[data-paused="true"] *,
-.hero[data-paused="true"] *::before {
-  animation-play-state: paused;
-}
 @media (prefers-reduced-motion: reduce) {
   .survey-field *,
   .career-track li::before {
     animation: none;
   }
-  .motion-toggle {
-    display: none;
-  }
 }
 .card {
   position: absolute;
   text-align: left;
-  background: #fffdf8f5;
-  border: 1px solid #ddcca7;
-  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border: 1px solid rgb(255 255 255 / 82%);
+  border-radius: 20px;
+  background: linear-gradient(145deg, #fffdf9e8, #eadfc7dc);
+  box-shadow:
+    inset 0 1.5px 1px #ffffffed,
+    inset 1px 0 3px #fffcf3bd,
+    inset 0 -2px 3px #95733340,
+    0 0 0 1px #9b793e36,
+    0 12px 28px -8px #5f4b2440;
   padding: 13px 20px;
-  box-shadow: 0 8px 22px #30250f0d;
   animation: drift 5s ease-in-out infinite alternate;
 }
 .card small {
@@ -459,14 +452,22 @@ body {
   align-items: center;
   gap: 0.5em;
 }
-.card {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  background: #fffdf9;
-  box-shadow:
-    0 1px 2px #30250f12,
-    0 8px 24px #30250f10;
+@supports (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  .card {
+    background:
+      radial-gradient(ellipse at 4% 0%, #ffffffba, transparent 56%),
+      linear-gradient(
+        132deg,
+        #ffffff52 9%,
+        #fff8e631 46%,
+        #e3ca9240 78%,
+        #fffdf6ad
+      );
+    -webkit-backdrop-filter: blur(8px) saturate(1.5);
+    backdrop-filter: blur(8px) saturate(1.5);
+  }
 }
 .icon {
   display: grid;
@@ -475,7 +476,10 @@ body {
   width: 36px;
   height: 36px;
   border-radius: 11px;
-  background: #f5edda;
+  background: linear-gradient(145deg, #fffdf8bd, #d5b87558);
+  box-shadow:
+    inset 0 1px 2px white,
+    inset 0 -1px 2px #b0925145;
   color: var(--gold);
 }
 .topic {

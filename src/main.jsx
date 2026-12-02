@@ -101,9 +101,8 @@ const academicMilestones = [
 ];
 
 function Hero() {
-  const [paused, setPaused] = React.useState(false);
   return (
-    <section className="hero" data-paused={paused} aria-labelledby="name">
+    <section className="hero" aria-labelledby="name">
       <div className="kicker">
         <i /> Professor of Geomatic Engineering
       </div>
@@ -138,13 +137,6 @@ function Hero() {
             </li>
           ))}
         </ol>
-        <button
-          className="motion-toggle"
-          type="button"
-          onClick={() => setPaused(!paused)}
-        >
-          {paused ? "Resume motion" : "Pause motion"}
-        </button>
       </div>
       <a className="explore" href="#profile">
         <ArrowDown size={14} /> Explore his profile
