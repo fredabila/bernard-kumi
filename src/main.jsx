@@ -7,6 +7,7 @@ import {
   GraduationCap,
   Compass,
   Plus,
+  X,
   MapPin,
   Menu,
 } from "lucide-react";
@@ -14,6 +15,7 @@ import "@fontsource-variable/geist/wght.css";
 import "@fontsource/instrument-serif/latin-400.css";
 import "@fontsource/instrument-serif/latin-400-italic.css";
 import "./style.css";
+import ResearchArt from "./ResearchArt";
 import { Biography, Career, Footer } from "./Profile";
 
 const credentials = [
@@ -91,6 +93,66 @@ function SectionMenu() {
     </details>
   );
 }
+function MobileDrawer() {
+  const dialog = React.useRef(null);
+  React.useEffect(() => {
+    const desktop = matchMedia("(min-width: 761px)");
+    const close = () => {
+      if (desktop.matches) dialog.current.close();
+    };
+    desktop.addEventListener("change", close);
+    return () => desktop.removeEventListener("change", close);
+  }, []);
+  return (
+    <>
+      <button
+        type="button"
+        className="drawer-trigger"
+        aria-haspopup="dialog"
+        aria-controls="site-drawer"
+        onClick={() => dialog.current.showModal()}
+      >
+        Menu <Menu size={18} />
+      </button>
+      <dialog
+        id="site-drawer"
+        className="site-drawer"
+        ref={dialog}
+        aria-labelledby="drawer-title"
+        onClick={(e) => {
+          if (
+            e.target === dialog.current &&
+            e.clientX < dialog.current.getBoundingClientRect().left
+          )
+            dialog.current.close();
+        }}
+      >
+        <div className="drawer-heading">
+          <h2 id="drawer-title">Menu</h2>
+          <button
+            type="button"
+            aria-label="Close menu"
+            onClick={() => dialog.current.close()}
+          >
+            <X size={22} />
+          </button>
+        </div>
+        <nav aria-label="Mobile sections">
+          {sections.map((name) => (
+            <a
+              href={"#" + name.toLowerCase()}
+              key={name}
+              onClick={() => dialog.current.close()}
+            >
+              {name}
+              <ArrowDown size={17} aria-hidden="true" />
+            </a>
+          ))}
+        </nav>
+      </dialog>
+    </>
+  );
+}
 function Header() {
   return (
     <header>
@@ -107,6 +169,7 @@ function Header() {
         </span>
       </a>
       <SectionMenu />
+      <MobileDrawer />
     </header>
   );
 }
@@ -163,39 +226,29 @@ const researchPlates = [
 ];
 function Research() {
   const [selected, setSelected] = React.useState(topics[0][0]);
-  const plate =
-    researchPlates[topics.findIndex(([title]) => title === selected)];
   return (
-    <section className="content bio research" id="research">
-      <div>
-        <small>Research</small>
-        <h2>
-          Geospatial science <em>in practice</em>
-        </h2>
-        <figure className={"field-plate " + plate.kind}>
-          <div className="field-drawing" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </div>
-          <figcaption>
-            <Compass size={15} />
-            {plate.caption}
-          </figcaption>
-        </figure>
-      </div>
+    <section className="content research" id="research">
+      <small>Research</small>
+      <h2>
+        Geospatial science <em>in practice</em>
+      </h2>
       <Accordion.Root
+        className="research-gallery"
         type="single"
+        collapsible
         value={selected}
         onValueChange={setSelected}
       >
-        {topics.map(([title, body]) => (
+        {topics.map(([title, body], index) => (
           <Accordion.Item key={title} value={title} className="topic">
             <Accordion.Header asChild>
               <h3>
                 <Accordion.Trigger>
-                  {title}
-                  <Plus size={19} />
+                  <ResearchArt kind={researchPlates[index].kind} />
+                  <span className="research-label">
+                    <span>{title}</span>
+                    <Plus size={18} />
+                  </span>
                 </Accordion.Trigger>
               </h3>
             </Accordion.Header>
