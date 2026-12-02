@@ -3,7 +3,6 @@ import { createRoot } from "react-dom/client";
 import * as Accordion from "@radix-ui/react-accordion";
 import {
   ArrowDown,
-  ArrowUpRight,
   University,
   GraduationCap,
   Compass,
@@ -17,8 +16,6 @@ import "@fontsource/instrument-serif/latin-400-italic.css";
 import "./style.css";
 import { Biography, Career, Footer } from "./Profile";
 
-const universityProfile =
-  "https://umat.edu.gh/media-press/news/brief-profile-of-prof-bernard-kumi-boateng";
 const credentials = [
   {
     position: "appointment",
@@ -89,9 +86,6 @@ function MobileMenu() {
             {name}
           </a>
         ))}
-        <a href={universityProfile}>
-          UMaT profile <ArrowUpRight size={15} />
-        </a>
       </nav>
     </details>
   );
@@ -118,9 +112,6 @@ function Header() {
           </a>
         ))}
       </nav>
-      <a className="external" href={universityProfile}>
-        UMaT profile <ArrowUpRight size={14} />
-      </a>
       <MobileMenu />
     </header>
   );
@@ -236,7 +227,7 @@ function App() {
         <Research />
         <Career />
       </main>
-      <Footer />
+      <Footer sections={sections} />
     </>
   );
 }

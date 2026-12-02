@@ -57,23 +57,33 @@ export function Career() {
     </section>
   );
 }
-export function Footer() {
+export function Footer({ sections }) {
   return (
-    <footer>
-      <span className="footer-brand">
-        <img
-          className="brand-mark"
-          src="/emblem.webp"
-          alt=""
-          width="34"
-          height="44"
-        />
-        Bernard Kumi-Boateng
-      </span>
-      <a href="https://umat.edu.gh/media-press/news/brief-profile-of-prof-bernard-kumi-boateng">
-        Biography & portrait courtesy of UMaT ↗
-      </a>
-      <a href="#top">Back to top ↑</a>
+    <footer className="site-footer">
+      <div className="footer-main">
+        <div className="footer-identity">
+          <img src="/emblem.webp" alt="" width="48" height="62" />
+          <div>
+            <p>Vice Chancellor · UMaT</p>
+            <strong>
+              Professor Bernard <em>Kumi-Boateng</em>
+            </strong>
+          </div>
+        </div>
+        <nav aria-label="Footer navigation">
+          {sections.map((name) => (
+            <a key={name} href={"#" + name.toLowerCase()}>
+              {name}
+            </a>
+          ))}
+        </nav>
+      </div>
+      <div className="footer-base">
+        <p>
+          University of Mines and Technology <span>· Tarkwa, Ghana</span>
+        </p>
+        <a href="#top">Back to top ↑</a>
+      </div>
     </footer>
   );
 }

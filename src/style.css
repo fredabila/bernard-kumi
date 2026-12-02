@@ -62,25 +62,13 @@ nav {
   object-fit: contain;
   flex: none;
 }
-.footer-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-}
 nav {
   gap: 32px;
 }
 nav a,
-.external,
 .explore {
   font-size: 13px;
   font-weight: 600;
-}
-.external {
-  padding: 12px 21px;
-  background: var(--ink);
-  color: white;
-  border-radius: 30px;
 }
 .hero {
   text-align: center;
@@ -251,20 +239,6 @@ dt {
   color: var(--gold);
   font-weight: 700;
 }
-footer {
-  background: var(--ink);
-  color: white;
-  padding: 27px 5%;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  font-size: 12px;
-}
-footer span {
-  font: 24px var(--serif);
-}
 @media (max-width: 760px) {
   header {
     width: 96%;
@@ -276,10 +250,6 @@ footer span {
   }
   nav {
     gap: 16px;
-  }
-  .external {
-    font-size: 11px;
-    padding: 9px 12px;
   }
   .hero {
     padding-top: 35px;
@@ -343,7 +313,6 @@ footer span {
 body {
   font-family: "Geist Variable", Arial, sans-serif;
 }
-.external,
 .explore,
 .location {
   display: inline-flex;
@@ -437,9 +406,6 @@ body {
   .location {
     padding: 0 12px;
   }
-  .external {
-    white-space: nowrap;
-  }
   nav {
     gap: clamp(8px, 3vw, 16px);
   }
@@ -452,9 +418,6 @@ body {
 
 .hero {
   border-bottom: 3px solid #ae863c;
-}
-footer {
-  border-top: 3px double #ba9550;
 }
 #profile {
   position: relative;
@@ -691,9 +654,6 @@ footer {
   header nav {
     gap: 7px;
   }
-  header .external {
-    padding-inline: 7px;
-  }
 }
 
 .mobile-menu {
@@ -712,8 +672,7 @@ footer {
     background: var(--paper);
     box-shadow: none;
   }
-  header > nav,
-  header > .external {
+  header > nav {
     display: none;
   }
   header .brand {
@@ -864,11 +823,6 @@ footer {
   .profile-story p {
     line-height: 1.6;
   }
-  footer {
-    display: grid;
-    gap: 16px;
-    padding: 28px 6%;
-  }
 }
 
 /* Keep a legible ivory base as the sticky navigation crosses dark sections. */
@@ -894,5 +848,85 @@ header,
     );
     -webkit-backdrop-filter: blur(18px) saturate(1.35);
     backdrop-filter: blur(18px) saturate(1.35);
+  }
+}
+
+.site-footer {
+  background: #24251f;
+  color: #faf6e9;
+  padding: clamp(32px, 5vw, 68px) max(6%, calc((100% - 1010px) / 2)) 18px;
+  border-top: 2px solid #ae8a4c;
+}
+.footer-main,
+.footer-base,
+.footer-identity {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.footer-main,
+.footer-base {
+  justify-content: space-between;
+}
+.footer-identity img {
+  object-fit: contain;
+}
+.footer-identity p {
+  margin: 0 0 7px;
+  color: #dfc48a;
+  font-size: 11px;
+  letter-spacing: 0.09em;
+}
+.footer-identity strong {
+  display: block;
+  font: clamp(29px, 3.3vw, 48px)/1.08 var(--serif);
+}
+.footer-identity em {
+  color: inherit;
+}
+.site-footer nav {
+  gap: 24px;
+}
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+}
+.footer-base {
+  margin-top: 32px;
+  border-top: 1px solid #625c4c;
+  padding-top: 12px;
+  color: #dfd9ca;
+}
+.footer-base p,
+.footer-base a {
+  font-size: 12px;
+}
+@media (max-width: 760px) {
+  .footer-main {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .footer-identity {
+    gap: 14px;
+  }
+  .footer-identity img {
+    width: 35px;
+    height: 47px;
+  }
+  .site-footer nav {
+    gap: 30px;
+  }
+  .footer-base {
+    margin-top: 14px;
+    gap: 12px;
+  }
+  .footer-base span {
+    display: block;
+  }
+  .footer-base a {
+    white-space: nowrap;
   }
 }
