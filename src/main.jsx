@@ -42,15 +42,21 @@ const credentials = [
 const topics = [
   [
     "Land & surveying",
-    "Cadastral mapping, land access and compensation studies for mining and infrastructure projects.",
+    "How can surveyors use GPS positions with Ghana’s existing maps? In a 2020 paper, Kumi-Boateng and Yao Yevenyo Ziggah tested a method for converting satellite coordinates to the Ghana War Office 1926 reference system.",
+    "Coordinate transformation study",
+    "500",
   ],
   [
     "Environment & resources",
-    "Earth observation, environmental assessment and urban mining, including research on electronic waste.",
+    "Kumi-Boateng and Eric Stemn used Landsat 8 imagery to identify 221 clusters of artisanal and small-scale mining sites in Tarkwa-Nsuaem. Their 2020 study examined how close those sites were to rivers, forest reserves and settlements to help prioritise reclamation.",
+    "Tarkwa-Nsuaem mining study",
+    "501",
   ],
   [
     "Community development",
-    "Resettlement planning and socio-economic baseline studies that document how projects affect communities.",
+    "His work includes resettlement planning and studies of how mining affects local livelihoods. A 2015 paper used geographic information systems to map non-monetary poverty across Ghana and identify communities facing several forms of deprivation.",
+    "Ghana poverty mapping study",
+    "33",
   ],
 ];
 const sections = ["Profile", "Research", "Career"];
@@ -239,7 +245,7 @@ function Research() {
         value={selected}
         onValueChange={setSelected}
       >
-        {topics.map(([title, body], index) => (
+        {topics.map(([title, body, study, articleId], index) => (
           <Accordion.Item key={title} value={title} className="topic">
             <Accordion.Header asChild>
               <h3>
@@ -254,6 +260,15 @@ function Research() {
             </Accordion.Header>
             <Accordion.Content>
               <p>{body}</p>
+              <a
+                className="study-link"
+                href={
+                  "https://journals.umat.edu.gh/index.php/gmj/article/view/" +
+                  articleId
+                }
+              >
+                {study} ↗
+              </a>
             </Accordion.Content>
           </Accordion.Item>
         ))}

@@ -1004,3 +1004,47 @@ body:has(.site-drawer[open]) {
     font-size: 23px;
   }
 }
+.career-entries {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 3vw, 36px);
+  margin-top: 32px;
+}
+.career-entries article {
+  border-top: 1px solid var(--line);
+}
+.career-entries h3,
+.career-mentorship h3 {
+  font: clamp(26px, 2.5vw, 36px)/1.1 var(--serif);
+  margin: 20px 0 12px;
+}
+.career-entries p,
+.career-mentorship p {
+  line-height: 1.65;
+}
+.career-entries a,
+.study-link {
+  font-size: 13px;
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.study-link {
+  display: inline-block;
+  margin: 0 16px 20px;
+}
+.career-mentorship {
+  margin-top: 44px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  display: grid;
+}
+@media (max-width: 760px) {
+  .career-entries {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .career-mentorship {
+    grid-template-columns: 1fr;
+  }
+}
