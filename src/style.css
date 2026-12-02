@@ -1,8 +1,8 @@
 :root {
-  --paper: #f8f6ef;
-  --ink: #342335;
-  --plum: #612f52;
-  --line: #d9d0c5;
+  --paper: #faf8f0;
+  --ink: #1c1a15;
+  --gold: #79551c;
+  --line: #dfd1af;
   --serif: "Instrument Serif", Georgia, serif;
 }
 * {
@@ -26,7 +26,7 @@ a {
   text-decoration: none;
 }
 a:focus-visible {
-  outline: 3px solid #ae6950;
+  outline: 3px solid #896419;
   outline-offset: 4px;
 }
 a:hover {
@@ -46,7 +46,7 @@ header {
   background: #fffcf6f5;
   border: 1px solid var(--line);
   border-radius: 40px;
-  box-shadow: 0 4px 22px #49313d09;
+  box-shadow: 0 4px 22px #28200e09;
 }
 .brand,
 nav {
@@ -57,13 +57,15 @@ nav {
 .brand {
   font: 23px var(--serif);
 }
-.brand b {
-  background: var(--plum);
-  color: white;
-  border-radius: 50%;
-  font: italic 22px/38px var(--serif);
-  width: 38px;
-  text-align: center;
+.brand-mark {
+  display: block;
+  object-fit: contain;
+  flex: none;
+}
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
 }
 nav {
   gap: 32px;
@@ -84,7 +86,7 @@ nav a,
   text-align: center;
   overflow: hidden;
   padding: 56px 0 26px;
-  background: radial-gradient(ellipse at 50% 90%, #e9dcd6, transparent 62%);
+  background: radial-gradient(ellipse at 50% 90%, #eddfba, transparent 62%);
 }
 small,
 .kicker,
@@ -93,14 +95,14 @@ small,
   text-transform: uppercase;
   font-size: 10px;
   font-weight: 700;
-  color: var(--plum);
+  color: var(--gold);
 }
 .kicker i {
   display: inline-block;
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #ac7845;
+  background: #aa802f;
   margin: 0 8px 1px 0;
 }
 h1,
@@ -118,14 +120,14 @@ h1 {
 }
 em {
   font-weight: 400;
-  color: var(--plum);
+  color: var(--gold);
 }
 .location {
   font-size: 14px;
   margin: 0;
 }
 .location span {
-  color: #ac7845;
+  color: #aa802f;
   margin: 0 8px;
 }
 .scene {
@@ -152,7 +154,7 @@ em {
   background: repeating-radial-gradient(
     ellipse at 50% 90%,
     transparent 0 31px,
-    #bcaa9866 32px,
+    #bb985b55 32px,
     transparent 33px 54px
   );
   mask-image: linear-gradient(90deg, transparent, #000 26% 74%, transparent);
@@ -161,10 +163,10 @@ em {
   position: absolute;
   text-align: left;
   background: #fffdf8f5;
-  border: 1px solid #d6c9bd;
+  border: 1px solid #ddcca7;
   border-radius: 13px;
   padding: 13px 20px;
-  box-shadow: 0 8px 22px #46293d0d;
+  box-shadow: 0 8px 22px #30250f0d;
   animation: drift 5s ease-in-out infinite alternate;
 }
 .card small {
@@ -224,14 +226,14 @@ h2 {
   grid-template-columns: 1fr 1fr;
 }
 .content p {
-  color: #554e50;
+  color: #504c43;
 }
 .grid {
   grid-template-columns: repeat(3, 1fr);
   gap: 4%;
 }
 article {
-  border-top: 2px solid #9b765c;
+  border-top: 2px solid #94702b;
 }
 h3 {
   font-size: 30px;
@@ -250,7 +252,7 @@ dd {
   border-bottom: 1px solid var(--line);
 }
 dt {
-  color: var(--plum);
+  color: var(--gold);
   font-weight: 700;
 }
 footer {
@@ -358,8 +360,8 @@ body {
   gap: 13px;
   background: #fffdf9;
   box-shadow:
-    0 1px 2px #36213312,
-    0 8px 24px #36213310;
+    0 1px 2px #30250f12,
+    0 8px 24px #30250f10;
 }
 .icon {
   display: grid;
@@ -368,8 +370,8 @@ body {
   width: 36px;
   height: 36px;
   border-radius: 11px;
-  background: #f2e8ec;
-  color: var(--plum);
+  background: #f5edda;
+  color: var(--gold);
 }
 .topic {
   border-top: 1px solid var(--line);
@@ -438,5 +440,31 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .topic button svg {
     transition: none;
+  }
+}
+
+.hero {
+  border-bottom: 3px solid #ae863c;
+}
+footer {
+  border-top: 3px double #ba9550;
+}
+#profile {
+  position: relative;
+  isolation: isolate;
+}
+#profile::before {
+  content: "";
+  position: absolute;
+  inset: 8% 0;
+  z-index: -1;
+  background: url("/emblem.webp") no-repeat 30% center / auto 95%;
+  opacity: 0.045;
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  #profile::before {
+    background-position: right center;
+    background-size: auto 68%;
   }
 }

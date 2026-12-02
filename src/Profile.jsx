@@ -49,7 +49,16 @@ export function Career() {
 export function Footer() {
   return (
     <footer>
-      <span>Bernard Kumi-Boateng</span>
+      <span className="footer-brand">
+        <img
+          className="brand-mark"
+          src="/emblem.webp"
+          alt=""
+          width="34"
+          height="44"
+        />
+        Bernard Kumi-Boateng
+      </span>
       <a href="https://umat.edu.gh/media-press/news/brief-profile-of-prof-bernard-kumi-boateng">
         Biography & portrait courtesy of UMaT ↗
       </a>

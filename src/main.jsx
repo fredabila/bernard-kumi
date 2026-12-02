@@ -57,8 +57,14 @@ function Header() {
   return (
     <header>
       <a className="brand" aria-label="Kumi-Boateng, back to top" href="#top">
-        <b>BK</b>
-        <span>Kumi-Boateng</span>
+        <img
+          className="brand-mark"
+          src="/emblem.webp"
+          alt=""
+          width="34"
+          height="44"
+        />
+        <span>Kumi-Boateng Bernard</span>
       </a>
       <nav aria-label="Primary">
         {["Profile", "Research", "Career"].map((name) => (
