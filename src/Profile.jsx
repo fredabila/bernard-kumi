@@ -3,10 +3,12 @@ export function Biography() {
   return (
     <section className="bio content" id="profile">
       <div>
-        <small>Biography</small>
-        <h2>From Tarkwa’s School of Mines to Vice Chancellor.</h2>
+        <small>Leadership profile</small>
+        <h2>
+          From Tarkwa’s School of Mines to <em>Vice Chancellor.</em>
+        </h2>
       </div>
-      <div>
+      <div className="profile-story">
         <p>
           Professor Kumi-Boateng is the first alumnus to lead UMaT. His work
           connects the tools of geomatic engineering with the decisions people
@@ -29,19 +31,23 @@ export function Career() {
         <small>Academic career</small>
         <h2>Teaching & mentorship</h2>
         <p>
-          He has supervised over 150 undergraduate and over 50 postgraduate
-          research projects across Ghana, The Gambia and Australia.
+          His supervision spans UMaT, the University of The Gambia and Curtin
+          University in Australia.
         </p>
       </div>
-      <dl>
-        <dt>2007</dt>
-        <dd>Joined UMaT as Lecturer</dd>
-        <dt>2011</dt>
-        <dd>Senior Lecturer</dd>
-        <dt>2016</dt>
-        <dd>Associate Professor</dd>
-        <dt>2020</dt>
-        <dd>Professor</dd>
+      <dl className="supervision">
+        <div>
+          <dt>Undergraduate projects supervised</dt>
+          <dd>
+            150<sup>+</sup>
+          </dd>
+        </div>
+        <div>
+          <dt>Postgraduate projects supervised</dt>
+          <dd>
+            50<sup>+</sup>
+          </dd>
+        </div>
       </dl>
     </section>
   );

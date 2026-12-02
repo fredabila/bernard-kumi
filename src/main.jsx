@@ -64,7 +64,9 @@ function Header() {
           width="34"
           height="44"
         />
-        <span>Kumi-Boateng Bernard</span>
+        <span>
+          Kumi-Boateng Bernard <small>Vice Chancellor · UMaT</small>
+        </span>
       </a>
       <nav aria-label="Primary">
         {["Profile", "Research", "Career"].map((name) => (
@@ -104,13 +106,14 @@ function Hero() {
   return (
     <section className="hero" aria-labelledby="name">
       <div className="kicker">
-        <i /> Professor of Geomatic Engineering
+        <i /> Vice Chancellor · UMaT
       </div>
       <h1 id="name">
         Bernard <em>Kumi-Boateng</em>
       </h1>
       <p className="location">
-        <MapPin size={14} /> University of Mines and Technology · Tarkwa, Ghana
+        Professor of Geomatic Engineering <span aria-hidden="true">/</span>{" "}
+        <MapPin size={14} /> Tarkwa, Ghana
       </p>
       <div className="scene">
         <div className="survey-field" aria-hidden="true">
@@ -144,14 +147,39 @@ function Hero() {
     </section>
   );
 }
+const researchPlates = [
+  { kind: "parcels", caption: "Cadastral surveying" },
+  { kind: "contours", caption: "Earth observation" },
+  { kind: "settlement", caption: "Settlement planning" },
+];
 function Research() {
+  const [selected, setSelected] = React.useState(topics[0][0]);
+  const plate =
+    researchPlates[topics.findIndex(([title]) => title === selected)];
   return (
     <section className="content bio research" id="research">
       <div>
         <small>Research</small>
-        <h2>Geospatial science in practice</h2>
+        <h2>
+          Geospatial science <em>in practice</em>
+        </h2>
+        <figure className={"field-plate " + plate.kind}>
+          <div className="field-drawing" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </div>
+          <figcaption>
+            <Compass size={15} />
+            {plate.caption}
+          </figcaption>
+        </figure>
       </div>
-      <Accordion.Root type="single" collapsible defaultValue={topics[0][0]}>
+      <Accordion.Root
+        type="single"
+        value={selected}
+        onValueChange={setSelected}
+      >
         {topics.map(([title, body]) => (
           <Accordion.Item key={title} value={title} className="topic">
             <Accordion.Header asChild>
