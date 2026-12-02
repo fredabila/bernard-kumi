@@ -787,3 +787,14 @@ footer {
     margin-top: 14px;
   }
 }
+@media (max-width: 360px) {
+  header {
+    padding-inline: 8px;
+  }
+  header nav {
+    gap: 7px;
+  }
+  header .external {
+    padding-inline: 7px;
+  }
+}
