@@ -138,6 +138,9 @@ em {
   isolation: isolate;
 }
 .portrait {
+  filter: drop-shadow(-2px -1px 3px rgb(255 236 187 / 58%))
+    drop-shadow(-5px -2px 15px rgb(224 184 107 / 28%))
+    drop-shadow(5px 6px 8px rgb(69 48 29 / 13%));
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
