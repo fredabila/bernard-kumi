@@ -798,3 +798,170 @@ footer {
     padding-inline: 7px;
   }
 }
+
+.mobile-menu {
+  display: none;
+}
+@media (max-width: 760px) {
+  header {
+    width: calc(100% - 24px);
+    padding: 5px 9px 5px 15px;
+    top: 8px;
+    margin-top: 8px;
+  }
+  header > nav,
+  header > .external {
+    display: none;
+  }
+  header .brand {
+    gap: 9px;
+    font-size: 20px;
+  }
+  header .brand-mark {
+    width: 27px;
+    height: 35px;
+  }
+  header .brand span {
+    display: block;
+  }
+  .mobile-menu {
+    display: block;
+  }
+  .mobile-menu summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 99px;
+    font:
+      550 12px "Geist Variable",
+      sans-serif;
+    padding: 0 14px;
+    min-height: 44px;
+    cursor: pointer;
+  }
+  .mobile-menu summary::-webkit-details-marker {
+    display: none;
+  }
+  .mobile-menu nav {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 6px);
+    display: grid;
+    gap: 0;
+    width: min(240px, 92vw);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--paper);
+    padding: 8px;
+    box-shadow: 0 12px 26px #382b1a26;
+  }
+  .mobile-menu nav a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    padding: 0 14px;
+  }
+  .hero {
+    padding-top: 30px;
+  }
+  .hero h1 {
+    font-size: clamp(52px, 13vw, 78px);
+    line-height: 0.91;
+    margin: 15px 10px;
+  }
+  .hero h1 em {
+    display: block;
+    white-space: nowrap;
+  }
+  .hero .location {
+    font-size: clamp(10px, 2.9vw, 13px);
+    gap: 4px;
+  }
+  .location span {
+    margin: 0 3px;
+  }
+  .scene {
+    width: min(100%, 520px);
+    margin: 12px auto 0;
+    padding: 0 14px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .scene .portrait {
+    grid-column: 1/-1;
+    grid-row: 1;
+    height: min(99vw, 430px);
+    min-width: 0;
+    width: 100%;
+    object-fit: contain;
+  }
+  .scene .appointment {
+    position: relative;
+    inset: auto;
+    grid-row: 1;
+    grid-column: 1/-1;
+    align-self: end;
+    justify-self: center;
+    margin-bottom: 8px;
+  }
+  .scene .card {
+    border-radius: 15px;
+    padding: 10px;
+    gap: 7px;
+    background-color: #fff8e964;
+  }
+  .scene .degree,
+  .scene .fellow {
+    grid-row: 2;
+    align-items: flex-start;
+    min-width: 0;
+  }
+  .scene .card strong {
+    font-size: clamp(16px, 4vw, 21px);
+    margin-bottom: 0;
+  }
+  .scene .card small {
+    font-size: 8px;
+    letter-spacing: 0.08em;
+  }
+  .scene .icon {
+    width: 24px;
+    height: 26px;
+  }
+  .scene .icon svg {
+    width: 16px;
+  }
+  .career-track {
+    margin: 22px auto 0;
+    padding-inline: 16px;
+  }
+  .career-track ol {
+    margin: 0;
+  }
+  .career-track li span {
+    display: block;
+    line-height: 1.15;
+  }
+  .explore {
+    margin-top: 10px;
+  }
+  .content {
+    padding-block: 44px;
+  }
+  .content h2 {
+    text-wrap: balance;
+  }
+  .profile-story p {
+    line-height: 1.6;
+  }
+  footer {
+    display: grid;
+    gap: 16px;
+    padding: 28px 6%;
+  }
+}

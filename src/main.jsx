@@ -9,6 +9,7 @@ import {
   Compass,
   Plus,
   MapPin,
+  Menu,
 } from "lucide-react";
 import "@fontsource-variable/geist/wght.css";
 import "@fontsource/instrument-serif/latin-400.css";
@@ -53,6 +54,48 @@ const topics = [
     "Resettlement planning and socio-economic baseline studies that document how projects affect communities.",
   ],
 ];
+const sections = ["Profile", "Research", "Career"];
+function MobileMenu() {
+  const menu = React.useRef(null);
+  React.useEffect(() => {
+    function closeOutside(event) {
+      if (!menu.current.contains(event.target)) menu.current.open = false;
+    }
+    document.addEventListener("pointerdown", closeOutside);
+    return () => document.removeEventListener("pointerdown", closeOutside);
+  }, []);
+  return (
+    <details
+      ref={menu}
+      className="mobile-menu"
+      onKeyDown={(event) => {
+        if (event.key === "Escape") {
+          menu.current.open = false;
+          menu.current.querySelector("summary").focus();
+        }
+      }}
+    >
+      <summary>
+        <Menu size={17} aria-hidden="true" /> Menu
+      </summary>
+      <nav
+        aria-label="Mobile navigation"
+        onClick={() => {
+          menu.current.open = false;
+        }}
+      >
+        {sections.map((name) => (
+          <a key={name} href={"#" + name.toLowerCase()}>
+            {name}
+          </a>
+        ))}
+        <a href={universityProfile}>
+          UMaT profile <ArrowUpRight size={15} />
+        </a>
+      </nav>
+    </details>
+  );
+}
 function Header() {
   return (
     <header>
@@ -69,7 +112,7 @@ function Header() {
         </span>
       </a>
       <nav aria-label="Primary">
-        {["Profile", "Research", "Career"].map((name) => (
+        {sections.map((name) => (
           <a key={name} href={"#" + name.toLowerCase()}>
             {name}
           </a>
@@ -78,6 +121,7 @@ function Header() {
       <a className="external" href={universityProfile}>
         UMaT profile <ArrowUpRight size={14} />
       </a>
+      <MobileMenu />
     </header>
   );
 }
