@@ -52,7 +52,7 @@ const topics = [
   ],
 ];
 const sections = ["Profile", "Research", "Career"];
-function MobileMenu() {
+function SectionMenu() {
   const menu = React.useRef(null);
   React.useEffect(() => {
     function closeOutside(event) {
@@ -64,7 +64,7 @@ function MobileMenu() {
   return (
     <details
       ref={menu}
-      className="mobile-menu"
+      className="section-menu"
       onKeyDown={(event) => {
         if (event.key === "Escape") {
           menu.current.open = false;
@@ -73,10 +73,11 @@ function MobileMenu() {
       }}
     >
       <summary aria-label="Navigation menu">
-        <Menu size={23} aria-hidden="true" />
+        <span>Menu</span>
+        <Menu size={18} aria-hidden="true" />
       </summary>
       <nav
-        aria-label="Mobile navigation"
+        aria-label="Primary navigation"
         onClick={() => {
           menu.current.open = false;
         }}
@@ -105,14 +106,7 @@ function Header() {
           Kumi-Boateng Bernard <small>Vice Chancellor · UMaT</small>
         </span>
       </a>
-      <nav aria-label="Primary">
-        {sections.map((name) => (
-          <a key={name} href={"#" + name.toLowerCase()}>
-            {name}
-          </a>
-        ))}
-      </nav>
-      <MobileMenu />
+      <SectionMenu />
     </header>
   );
 }

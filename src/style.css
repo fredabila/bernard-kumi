@@ -656,9 +656,59 @@ body {
   }
 }
 
-.mobile-menu {
+.section-menu summary {
+  list-style: none;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 17px;
+  cursor: pointer;
+  border-radius: 24px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+}
+.section-menu summary::-webkit-details-marker {
   display: none;
 }
+.section-menu summary:is(:hover, :focus-visible),
+.section-menu[open] summary {
+  background: #c6aa6b26;
+}
+.section-menu nav {
+  position: absolute;
+  right: 8px;
+  top: calc(100% + 8px);
+  display: grid;
+  gap: 0;
+  width: min(265px, calc(100vw - 24px));
+  padding: 8px 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+}
+.section-menu nav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 4px;
+  min-height: 48px;
+  font: 23px var(--serif);
+  text-decoration: none;
+}
+.section-menu nav a::after {
+  content: "↓";
+  color: var(--gold);
+  font: 14px sans-serif;
+}
+.section-menu nav a + a {
+  border-top: 1px solid var(--line);
+}
+.section-menu nav a:is(:hover, :focus-visible) {
+  color: var(--gold);
+}
+
 @media (max-width: 760px) {
   header {
     width: 100%;
@@ -686,48 +736,11 @@ body {
   header .brand span {
     display: block;
   }
-  .mobile-menu {
-    display: block;
+  .section-menu summary {
+    padding: 0 8px;
   }
-  .mobile-menu summary {
-    list-style: none;
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    background: transparent;
-    color: var(--ink);
-    justify-content: center;
-    width: 44px;
-    border-radius: 10px;
-    font:
-      550 12px "Geist Variable",
-      sans-serif;
-    padding: 0;
-    min-height: 44px;
-    cursor: pointer;
-  }
-  .mobile-menu summary::-webkit-details-marker {
-    display: none;
-  }
-  .mobile-menu nav {
-    position: absolute;
+  .section-menu nav {
     right: 12px;
-    top: calc(100% + 4px);
-    display: grid;
-    gap: 0;
-    width: min(240px, 92vw);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    background: var(--paper);
-    padding: 8px;
-    box-shadow: 0 12px 26px #382b1a26;
-  }
-  .mobile-menu nav a {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 44px;
-    padding: 0 14px;
   }
   .hero {
     padding-top: 30px;
@@ -827,7 +840,7 @@ body {
 
 /* Keep a legible ivory base as the sticky navigation crosses dark sections. */
 header,
-.mobile-menu nav {
+.section-menu nav {
   background: #faf7ef;
   border-color: #cebd9f;
   box-shadow:
@@ -839,7 +852,7 @@ header,
   (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
 ) {
   header,
-  .mobile-menu nav {
+  .section-menu nav {
     background: linear-gradient(
       125deg,
       rgb(255 254 249 / 88%),
