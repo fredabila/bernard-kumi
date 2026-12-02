@@ -139,12 +139,6 @@ function CredentialCard({ position, label, title, detail, Icon }) {
     </div>
   );
 }
-const academicMilestones = [
-  ["2007", "Lecturer"],
-  ["2011", "Senior Lecturer"],
-  ["2016", "Associate Professor"],
-  ["2020", "Professor"],
-];
 
 function Hero() {
   return (
@@ -170,16 +164,6 @@ function Hero() {
         {credentials.map((item) => (
           <CredentialCard key={item.label} {...item} />
         ))}
-      </div>
-      <div className="career-track">
-        <ol aria-label="Academic career milestones">
-          {academicMilestones.map(([year, role], index) => (
-            <li key={year} style={{ "--phase": index * 4 + "s" }}>
-              <time>{year}</time>
-              <span>{role}</span>
-            </li>
-          ))}
-        </ol>
       </div>
       <a className="explore" href="#profile">
         <ArrowDown size={14} /> Explore his profile

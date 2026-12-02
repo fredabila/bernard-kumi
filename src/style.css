@@ -138,9 +138,7 @@ em {
   isolation: isolate;
 }
 .portrait {
-  filter: drop-shadow(-2px -1px 3px rgb(255 236 187 / 58%))
-    drop-shadow(-5px -2px 15px rgb(224 184 107 / 28%))
-    drop-shadow(5px 6px 8px rgb(69 48 29 / 13%));
+  filter: drop-shadow(1px 2px 3px rgb(56 46 32 / 7%));
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
@@ -148,59 +146,6 @@ em {
   width: auto;
   display: block;
   mask-image: linear-gradient(to bottom, black 78%, transparent 100%);
-}
-.career-track {
-  max-width: 720px;
-  margin: 20px auto 8px;
-  padding: 0 20px;
-}
-.career-track ol {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  padding: 0;
-  list-style: none;
-}
-.career-track li {
-  position: relative;
-  border-top: 1px solid #c7b589;
-  padding: 12px 3px 0;
-}
-.career-track li::before {
-  content: "";
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  left: calc(50% - 4px);
-  top: -4px;
-  border-radius: 50%;
-  background: #a98442;
-  animation: survey-station 16s linear var(--phase) infinite;
-}
-@keyframes survey-station {
-  0%,
-  22% {
-    background: #79551c;
-    box-shadow: 0 0 0 5px #af883e37;
-  }
-  25%,
-  100% {
-    background: #a98442;
-    box-shadow: 0 0 0 0 transparent;
-  }
-}
-.career-track time {
-  display: block;
-  color: var(--gold);
-  font-weight: 650;
-  font-size: 13px;
-}
-.career-track li span {
-  font: clamp(15px, 2vw, 20px) var(--serif);
-}
-@media (prefers-reduced-motion: reduce) {
-  .career-track li::before {
-    animation: none;
-  }
 }
 .card {
   position: absolute;
@@ -547,8 +492,8 @@ footer {
 .hero {
   background: radial-gradient(
     ellipse at 50% 78%,
-    #ead9ad 0%,
-    #f5eddc 38%,
+    #f3ede0 0%,
+    #f8f5ec 38%,
     transparent 69%
   );
 }
@@ -735,9 +680,6 @@ footer {
   .field-plate {
     height: 104px;
   }
-  .career-track {
-    margin-top: 28px;
-  }
   .supervision {
     margin-top: 14px;
   }
@@ -909,17 +851,6 @@ footer {
   }
   .scene .icon svg {
     width: 17px;
-  }
-  .career-track {
-    margin: 22px auto 0;
-    padding-inline: 16px;
-  }
-  .career-track ol {
-    margin: 0;
-  }
-  .career-track li span {
-    display: block;
-    line-height: 1.15;
   }
   .explore {
     margin-top: 10px;

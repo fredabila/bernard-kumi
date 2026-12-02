@@ -31,6 +31,11 @@ export function Career() {
         <small>Academic career</small>
         <h2>Teaching & mentorship</h2>
         <p>
+          Professor Kumi-Boateng joined UMaT as a lecturer in 2007. He became a
+          senior lecturer in 2011, an associate professor in 2016, and a
+          professor in 2020.
+        </p>
+        <p>
           His supervision spans UMaT, the University of The Gambia and Curtin
           University in Australia.
         </p>
