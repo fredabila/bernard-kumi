@@ -146,55 +146,6 @@ em {
   display: block;
   mask-image: linear-gradient(to bottom, black 78%, transparent 100%);
 }
-.survey-field {
-  position: absolute;
-  inset: 0 -10%;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-  mask-image: radial-gradient(ellipse at center, black 30%, transparent 76%);
-}
-@property --survey-offset {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0px;
-}
-.rings,
-.survey-sweep {
-  position: absolute;
-  inset: 0;
-}
-.rings {
-  background: repeating-radial-gradient(
-    ellipse at center,
-    transparent calc(var(--survey-offset) - 44px),
-    transparent calc(var(--survey-offset) - 2px),
-    #b38b49a1 calc(var(--survey-offset) - 1px),
-    transparent var(--survey-offset)
-  );
-  animation: survey-contours 8s linear infinite;
-}
-@keyframes survey-contours {
-  to {
-    --survey-offset: 44px;
-  }
-}
-.survey-sweep {
-  inset: -100%;
-  background: conic-gradient(
-    from 0deg,
-    transparent 312deg,
-    #c0903514 348deg,
-    #ae822c70 359.7deg,
-    transparent 360deg
-  );
-  animation: survey-turn 16s linear infinite;
-}
-@keyframes survey-turn {
-  to {
-    transform: rotate(1turn);
-  }
-}
 .career-track {
   max-width: 720px;
   margin: 20px auto 8px;
@@ -244,7 +195,6 @@ em {
   font: clamp(15px, 2vw, 20px) var(--serif);
 }
 @media (prefers-reduced-motion: reduce) {
-  .survey-field *,
   .career-track li::before {
     animation: none;
   }
@@ -804,10 +754,16 @@ footer {
 }
 @media (max-width: 760px) {
   header {
-    width: calc(100% - 24px);
-    padding: 5px 9px 5px 15px;
-    top: 8px;
-    margin-top: 8px;
+    width: 100%;
+    height: 64px;
+    top: 0;
+    margin: 0;
+    padding: 0 clamp(16px, 4vw, 28px);
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--paper);
+    box-shadow: none;
   }
   header > nav,
   header > .external {
@@ -832,13 +788,15 @@ footer {
     display: flex;
     align-items: center;
     gap: 7px;
-    background: var(--ink);
-    color: var(--paper);
-    border-radius: 99px;
+    background: transparent;
+    color: var(--ink);
+    justify-content: center;
+    width: 44px;
+    border-radius: 10px;
     font:
       550 12px "Geist Variable",
       sans-serif;
-    padding: 0 14px;
+    padding: 0;
     min-height: 44px;
     cursor: pointer;
   }
@@ -847,8 +805,8 @@ footer {
   }
   .mobile-menu nav {
     position: absolute;
-    right: 0;
-    top: calc(100% + 6px);
+    right: 12px;
+    top: calc(100% + 4px);
     display: grid;
     gap: 0;
     width: min(240px, 92vw);
@@ -885,56 +843,59 @@ footer {
     margin: 0 3px;
   }
   .scene {
-    width: min(100%, 520px);
-    margin: 12px auto 0;
-    padding: 0 14px;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    display: block;
+    width: min(100%, 490px);
+    height: clamp(400px, 114vw, 535px);
+    margin: 18px auto 0;
+    padding: 0;
   }
   .scene .portrait {
-    grid-column: 1/-1;
-    grid-row: 1;
-    height: min(99vw, 430px);
-    min-width: 0;
+    position: absolute;
+    inset: 0;
     width: 100%;
+    height: 92%;
     object-fit: contain;
-  }
-  .scene .appointment {
-    position: relative;
-    inset: auto;
-    grid-row: 1;
-    grid-column: 1/-1;
-    align-self: end;
-    justify-self: center;
-    margin-bottom: 8px;
+    object-position: center top;
   }
   .scene .card {
+    position: absolute;
+    width: max-content;
+    max-width: min(64%, 250px);
+    text-align: left;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
     border-radius: 15px;
-    padding: 10px;
-    gap: 7px;
-    background-color: #fff8e964;
+    background-color: rgb(255 253 246 / 73%);
+    box-shadow:
+      inset 0 1px 1px white,
+      inset 0 -1px 2px #a88d5466,
+      0 5px 16px #44300e20;
   }
-  .scene .degree,
+  .scene .appointment {
+    inset: 51% auto auto 4%;
+  }
+  .scene .degree {
+    inset: 68% 4% auto auto;
+  }
   .scene .fellow {
-    grid-row: 2;
-    align-items: flex-start;
-    min-width: 0;
+    inset: 85% auto auto 7%;
   }
   .scene .card strong {
-    font-size: clamp(16px, 4vw, 21px);
-    margin-bottom: 0;
+    font-size: clamp(17px, 4.5vw, 21px);
+    line-height: 1.08;
+    margin: 3px 0 0;
   }
   .scene .card small {
-    font-size: 8px;
-    letter-spacing: 0.08em;
+    font-size: 9px;
+    letter-spacing: 0.065em;
   }
   .scene .icon {
-    width: 24px;
-    height: 26px;
+    width: 26px;
+    height: 30px;
   }
   .scene .icon svg {
-    width: 16px;
+    width: 17px;
   }
   .career-track {
     margin: 22px auto 0;

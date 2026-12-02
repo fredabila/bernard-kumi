@@ -75,8 +75,8 @@ function MobileMenu() {
         }
       }}
     >
-      <summary>
-        <Menu size={17} aria-hidden="true" /> Menu
+      <summary aria-label="Navigation menu">
+        <Menu size={23} aria-hidden="true" />
       </summary>
       <nav
         aria-label="Mobile navigation"
@@ -160,10 +160,6 @@ function Hero() {
         <MapPin size={14} /> Tarkwa, Ghana
       </p>
       <div className="scene">
-        <div className="survey-field" aria-hidden="true">
-          <div className="rings" />
-          <div className="survey-sweep" />
-        </div>
         <img
           className="portrait"
           src="/portrait.webp"
