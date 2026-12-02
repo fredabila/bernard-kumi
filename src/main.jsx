@@ -101,14 +101,13 @@ function Hero() {
       </p>
       <div className="scene">
         <div className="rings" aria-hidden="true" />
-        <div className="photo">
-          <img
-            src="/portrait.jpg"
-            width="516"
-            height="600"
-            alt="Professor Bernard Kumi-Boateng in academic regalia"
-          />
-        </div>
+        <img
+          className="portrait"
+          src="/portrait.webp"
+          width="516"
+          height="600"
+          alt="Professor Bernard Kumi-Boateng in academic regalia"
+        />
         {credentials.map((item) => (
           <CredentialCard key={item.label} {...item} />
         ))}
