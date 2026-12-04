@@ -1,4 +1,5 @@
 import React from "react";
+import { pageLink } from "./Consultancy";
 export function Assignments() {
   return (
     <section className="content career-section" id="assignments">
@@ -79,7 +80,7 @@ export function Footer({ sections, contactEmail }) {
         </div>
         <nav aria-label="Footer navigation">
           {sections.map((name) => (
-            <a key={name} href={"#" + name.toLowerCase()}>
+            <a key={name} href={pageLink(name)}>
               {name}
             </a>
           ))}

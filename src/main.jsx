@@ -1,21 +1,22 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
-import * as Accordion from "@radix-ui/react-accordion";
-import {
-  ArrowDown,
-  Layers,
-  Map,
-  Compass,
-  Plus,
-  X,
-  MapPin,
-  Menu,
-} from "lucide-react";
+
+import { Layers, Map, Compass, X, MapPin, Menu } from "lucide-react";
 import "@fontsource-variable/geist/wght.css";
 import "@fontsource/instrument-serif/latin-400.css";
 import "@fontsource/instrument-serif/latin-400-italic.css";
 import "./style.css";
-import ResearchArt from "./ResearchArt";
+import {
+  pages,
+  currentPage,
+  pageLink,
+  contactEmail,
+  Enquiry,
+  PageIntro,
+  Services,
+  Gallery,
+  ContactBand,
+} from "./Consultancy";
 import { Practice, Assignments, Footer } from "./Profile";
 
 const credentials = [
@@ -38,62 +39,17 @@ const credentials = [
     Icon: Compass,
   },
 ];
-const topics = [
-  [
-    "Land & surveying",
-    "Cadastral surveys establish where land boundaries lie. Combined with mapping and compensation studies, they help project teams understand which parcels and land interests a proposed development affects.",
-  ],
-  [
-    "Environmental assessment",
-    "Geospatial mapping and environmental assessments document conditions around a project site. His work covers mining landscapes, land-use change and electronic waste.",
-  ],
-  [
-    "Resettlement & livelihoods",
-    "Socio-economic baseline studies document how households use land and earn a living. This evidence informs compensation assessments and resettlement action plans.",
-  ],
-];
-const contactEmail = "info@profkumiboateng.com";
-const contactHref = "mailto:" + contactEmail;
-const sections = ["Services", "Assignments", "Practice"];
-function SectionMenu() {
-  const menu = React.useRef(null);
-  React.useEffect(() => {
-    function closeOutside(event) {
-      if (!menu.current.contains(event.target)) menu.current.open = false;
-    }
-    document.addEventListener("pointerdown", closeOutside);
-    return () => document.removeEventListener("pointerdown", closeOutside);
-  }, []);
-  return (
-    <details
-      ref={menu}
-      className="section-menu"
-      onKeyDown={(event) => {
-        if (event.key === "Escape") {
-          menu.current.open = false;
-          menu.current.querySelector("summary").focus();
-        }
-      }}
+function PageLinks({ onClick }) {
+  return pages.map((name) => (
+    <a
+      key={name}
+      href={pageLink(name)}
+      onClick={onClick}
+      aria-current={name.toLowerCase() === currentPage ? "page" : undefined}
     >
-      <summary aria-label="Navigation menu">
-        <span>Menu</span>
-        <Menu size={18} aria-hidden="true" />
-      </summary>
-      <nav
-        aria-label="Primary navigation"
-        onClick={() => {
-          menu.current.open = false;
-        }}
-      >
-        {sections.map((name) => (
-          <a key={name} href={"#" + name.toLowerCase()}>
-            {name}
-          </a>
-        ))}
-        <a href={contactHref}>Email enquiries</a>
-      </nav>
-    </details>
-  );
+      {name}
+    </a>
+  ));
 }
 function MobileDrawer() {
   const dialog = React.useRef(null);
@@ -140,17 +96,8 @@ function MobileDrawer() {
           </button>
         </div>
         <nav aria-label="Mobile sections">
-          {sections.map((name) => (
-            <a
-              href={"#" + name.toLowerCase()}
-              key={name}
-              onClick={() => dialog.current.close()}
-            >
-              {name}
-              <ArrowDown size={17} aria-hidden="true" />
-            </a>
-          ))}
-          <a href={contactHref} onClick={() => dialog.current.close()}>Email enquiries</a>
+          <PageLinks onClick={() => dialog.current.close()} />
+          <Enquiry />
         </nav>
       </dialog>
     </>
@@ -159,7 +106,11 @@ function MobileDrawer() {
 function Header() {
   return (
     <header>
-      <a className="brand" aria-label="Kumi-Boateng, back to top" href="#top">
+      <a
+        className="brand"
+        aria-label="Kumi-Boateng, home"
+        href={pageLink("Home")}
+      >
         <img
           className="brand-mark"
           src="/emblem.webp"
@@ -171,7 +122,10 @@ function Header() {
           Kumi-Boateng Bernard <small>Geospatial consultancy</small>
         </span>
       </a>
-      <SectionMenu />
+      <nav className="desktop-pages" aria-label="Main navigation">
+        <PageLinks />
+        <Enquiry />
+      </nav>
       <MobileDrawer />
     </header>
   );
@@ -204,6 +158,12 @@ function Hero() {
         Land, environment & livelihoods <span aria-hidden="true">/</span>{" "}
         <MapPin size={14} /> Tarkwa, Ghana
       </p>
+      <div className="hero-actions">
+        <Enquiry />
+        <a className="text-link" href={pageLink("Services")}>
+          Explore services
+        </a>
+      </div>
       <div className="scene">
         <img
           className="portrait"
@@ -216,69 +176,54 @@ function Hero() {
           <CredentialCard key={item.label} {...item} />
         ))}
       </div>
-      <a className="explore" href="#services">
-        <ArrowDown size={14} /> Explore consulting services
-      </a>
-    </section>
-  );
-}
-const researchPlates = [
-  { kind: "parcels", caption: "Cadastral surveying" },
-  { kind: "contours", caption: "Earth observation" },
-  { kind: "settlement", caption: "Settlement planning" },
-];
-function Services() {
-  const [selected, setSelected] = React.useState(topics[0][0]);
-  return (
-    <section className="content research" id="services">
-      <small>Consulting services</small>
-      <h2>
-        Advice on land <em>and its use</em>
-      </h2>
-      <Accordion.Root
-        className="research-gallery"
-        type="single"
-        collapsible
-        value={selected}
-        onValueChange={setSelected}
-      >
-        {topics.map(([title, body], index) => (
-          <Accordion.Item key={title} value={title} className="topic">
-            <Accordion.Header asChild>
-              <h3>
-                <Accordion.Trigger>
-                  <ResearchArt kind={researchPlates[index].kind} />
-                  <span className="research-label">
-                    <span>{title}</span>
-                    <Plus size={18} />
-                  </span>
-                </Accordion.Trigger>
-              </h3>
-            </Accordion.Header>
-            <Accordion.Content>
-              <p>{body}</p>
-            </Accordion.Content>
-          </Accordion.Item>
-        ))}
-      </Accordion.Root>
-      <a className="service-enquiry" href={contactHref}>Discuss a project by email</a>
     </section>
   );
 }
 function App() {
   return (
     <>
-      <a className="skip" href="#services">
-        Skip to services
+      <a className="skip" href="#main">
+        Skip to content
       </a>
       <Header />
-      <main>
-        <Hero />
-        <Services />
-        <Assignments />
-        <Practice />
+      <main id="main">
+        {currentPage === "home" && (
+          <>
+            <Hero />
+            <Services />
+            <Assignments />
+            <Practice />
+          </>
+        )}
+        {currentPage === "about" && (
+          <>
+            <section className="page-wrap about-intro">
+              <PageIntro
+                label="About the consultant"
+                title={
+                  <>
+                    Professor Bernard <em>Kumi-Boateng</em>
+                  </>
+                }
+              >
+                A licensed surveyor based in Tarkwa, Ghana, advising on land
+                access, environmental change and the livelihoods of affected
+                communities.
+              </PageIntro>
+              <img
+                src="/portrait.webp"
+                alt="Professor Bernard Kumi-Boateng in a blue blazer"
+              />
+            </section>
+            <Practice />
+            <Assignments />
+          </>
+        )}
+        {currentPage === "services" && <Services full />}
+        {currentPage === "gallery" && <Gallery />}
+        <ContactBand />
       </main>
-      <Footer sections={sections} contactEmail={contactEmail} />
+      <Footer sections={pages} contactEmail={contactEmail} />
     </>
   );
 }
