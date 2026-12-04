@@ -145,6 +145,29 @@ function CredentialCard({ position, label, title, detail, Icon }) {
   );
 }
 
+function Portrait({ hero = false }) {
+  const offline = location.protocol === "file:";
+  return (
+    <img
+      className={hero ? "portrait" : undefined}
+      src="/portrait.webp"
+      srcSet={
+        offline
+          ? undefined
+          : "/portrait-680.webp 680w, /portrait.webp 1310w, /portrait-4k.webp 3840w"
+      }
+      sizes={
+        hero
+          ? "(max-width: 760px) min(92vw, 440px), (max-width: 1050px) 50vw, 580px"
+          : "(max-width: 760px) 90vw, 440px"
+      }
+      width="1310"
+      height="1201"
+      fetchPriority={hero ? "high" : "auto"}
+      alt="Professor Bernard Kumi-Boateng wearing a blue blazer"
+    />
+  );
+}
 function Hero() {
   return (
     <section className="hero" aria-labelledby="name">
@@ -154,24 +177,22 @@ function Hero() {
       <h1 id="name">
         Bernard <em>Kumi-Boateng</em>
       </h1>
-      <p className="location">
-        Land, environment & livelihoods <span aria-hidden="true">/</span>{" "}
-        <MapPin size={14} /> Tarkwa, Ghana
-      </p>
-      <div className="hero-actions">
-        <Enquiry />
-        <a className="text-link" href={pageLink("Services")}>
-          Explore services
-        </a>
-      </div>
       <div className="scene">
-        <img
-          className="portrait"
-          src="/portrait.webp"
-          width="1310"
-          height="1201"
-          alt="Professor Bernard Kumi-Boateng wearing a blue blazer"
-        />
+        <div className="hero-brief">
+          <p className="hero-place">
+            <MapPin size={15} aria-hidden="true" /> Tarkwa, Ghana
+          </p>
+          <p className="hero-statement">
+            Advice on land, environment <em>&amp; livelihoods.</em>
+          </p>
+          <div className="hero-actions">
+            <Enquiry />
+            <a className="text-link" href={pageLink("Services")}>
+              Explore services
+            </a>
+          </div>
+        </div>
+        <Portrait hero />
         {credentials.map((item) => (
           <CredentialCard key={item.label} {...item} />
         ))}
@@ -210,10 +231,7 @@ function App() {
                 access, environmental change and the livelihoods of affected
                 communities.
               </PageIntro>
-              <img
-                src="/portrait.webp"
-                alt="Professor Bernard Kumi-Boateng in a blue blazer"
-              />
+              <Portrait />
             </section>
             <Practice />
             <Assignments />
