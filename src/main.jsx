@@ -171,27 +171,25 @@ function Portrait({ hero = false }) {
 function Hero() {
   return (
     <section className="hero" aria-labelledby="name">
-      <div className="kicker">
-        <i /> Geospatial consultancy
-      </div>
+      <div className="kicker">Geospatial consultancy</div>
       <h1 id="name">
-        Bernard <em>Kumi-Boateng</em>
+        <span>Bernard</span> <em>Kumi-Boateng</em>
       </h1>
+      <div className="hero-brief">
+        <p className="hero-statement">
+          Advice on land, environment <em>&amp; livelihoods.</em>
+        </p>
+        <p className="hero-place">
+          <MapPin size={14} aria-hidden="true" /> Tarkwa, Ghana
+        </p>
+      </div>
+      <div className="hero-actions">
+        <Enquiry />
+        <a className="text-link" href={pageLink("Services")}>
+          Explore services
+        </a>
+      </div>
       <div className="scene">
-        <div className="hero-brief">
-          <p className="hero-place">
-            <MapPin size={15} aria-hidden="true" /> Tarkwa, Ghana
-          </p>
-          <p className="hero-statement">
-            Advice on land, environment <em>&amp; livelihoods.</em>
-          </p>
-          <div className="hero-actions">
-            <Enquiry />
-            <a className="text-link" href={pageLink("Services")}>
-              Explore services
-            </a>
-          </div>
-        </div>
         <Portrait hero />
         {credentials.map((item) => (
           <CredentialCard key={item.label} {...item} />

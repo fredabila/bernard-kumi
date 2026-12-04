@@ -1413,50 +1413,48 @@ header .desktop-pages {
   mask-image: linear-gradient(black 85%, transparent);
 }
 .hero-brief {
-  position: absolute;
-  left: 2%;
-  top: 18%;
-  width: 23%;
-  text-align: left;
-  z-index: 1;
-}
-.hero-place {
   display: flex;
   align-items: center;
-  gap: 6px;
-  color: var(--gold);
-  font-size: 14px;
-  margin: 0;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin: 12px auto 0;
+  padding-inline: 16px;
 }
 .hero-statement {
-  font: clamp(32px, 3.1vw, 48px)/1.04 var(--serif);
-  letter-spacing: -0.025em;
-  margin: 14px 0 22px;
+  font: clamp(22px, 2.2vw, 32px)/1.15 var(--serif);
+  margin: 0;
+  text-wrap: balance;
 }
-.hero-brief .hero-actions {
-  align-items: flex-start;
-  flex-direction: column;
-  gap: 13px;
+.hero-place {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  color: #6c5630;
+  border-inline-start: 1px solid #cbbb9c;
+  padding-inline-start: 16px;
 }
-.hero .appointment,
-.hero .degree,
-.hero .fellow {
-  left: 73%;
-  right: auto;
-  bottom: auto;
+.hero .hero-actions {
+  margin: 16px auto 0;
 }
 .hero .appointment {
-  top: 14%;
+  right: 67%;
+  left: auto;
+  top: 16%;
 }
 .hero .degree {
-  top: 40%;
-  left: 76%;
+  left: 67%;
+  top: 36%;
 }
 .hero .fellow {
-  top: 66%;
+  right: 62%;
+  left: auto;
+  bottom: 12%;
 }
 .hero .card {
-  max-width: 24%;
+  max-width: 29%;
   padding: 12px 16px;
 }
 @media (min-width: 761px) and (max-width: 1000px) {
@@ -1469,9 +1467,6 @@ header .desktop-pages {
   .hero .card {
     padding: 9px;
     gap: 6px;
-  }
-  .hero-brief {
-    top: 10%;
   }
 }
 @media (max-width: 760px) {
@@ -1501,36 +1496,22 @@ header .desktop-pages {
     gap: 8px;
   }
   .hero-brief {
-    position: static;
-    width: auto;
-    grid-column: 1/-1;
-    text-align: center;
+    flex-direction: column;
+    gap: 6px;
   }
   .hero-place {
-    justify-content: center;
+    border: 0;
+    padding: 0;
+    font-size: 13px;
   }
   .hero-statement {
-    font:
-      500 15px/1.4 "Geist Variable",
-      sans-serif;
-    letter-spacing: normal;
-    margin: 4px auto 10px;
-  }
-  .hero-statement em {
-    font-style: normal;
-    color: inherit;
-  }
-  .hero-brief .hero-actions {
-    align-items: center;
-    flex-direction: row;
-    justify-content: center;
-    margin: 12px 0;
+    font-size: 22px;
   }
   .hero .scene .portrait {
     position: static;
     transform: none;
     grid-column: 1/-1;
-    grid-row: 2;
+    grid-row: 1;
     width: min(92vw, 440px);
     height: auto;
     justify-self: center;
@@ -1562,4 +1543,105 @@ header .desktop-pages {
 }
 .about-intro img {
   height: auto;
+}
+
+.hero h1 span,
+.hero h1 em {
+  display: inline-block;
+}
+.hero h1 em {
+  letter-spacing: -0.05em;
+}
+.hero .kicker {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+}
+:is(
+    .page-intro,
+    .section-intro,
+    .practice-profile,
+    .project-band,
+    .career-section
+  )
+  small {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  letter-spacing: 0.105em;
+}
+:is(
+    .page-intro,
+    .section-intro,
+    .practice-profile,
+    .project-band,
+    .career-section
+  )
+  small::before {
+  content: "";
+  width: 27px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+:is(
+    .page-intro,
+    .section-intro,
+    .practice-profile,
+    .project-band,
+    .career-section,
+    .service-copy
+  )
+  :is(h1, h2, h3) {
+  text-wrap: balance;
+}
+.service-copy p,
+.career-entries p,
+.profile-story p {
+  text-wrap: pretty;
+}
+.career-entries article {
+  border-image: linear-gradient(90deg, #997c40 0 32px, var(--line) 32px) 1;
+}
+.page-intro p {
+  line-height: 1.55;
+}
+.gallery-grid figcaption {
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+}
+@media (max-width: 760px) {
+  .hero h1 em {
+    display: block;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes type-arrival {
+    from {
+      opacity: 0.55;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .hero h1 span,
+  .hero h1 em,
+  .page-intro h1 {
+    animation: type-arrival 0.55s cubic-bezier(0.22, 0.68, 0.2, 1) both;
+  }
+  .hero h1 em {
+    animation-delay: 0.08s;
+  }
+  .hero-brief {
+    animation: type-arrival 0.6s 0.12s both;
+  }
+  @supports (animation-timeline: view()) {
+    :is(.section-intro, .practice-profile, .project-band, .career-section) h2 {
+      animation: type-arrival linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
 }
