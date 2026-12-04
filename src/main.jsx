@@ -204,9 +204,9 @@ function Hero() {
         <img
           className="portrait"
           src="/portrait.webp"
-          width="516"
-          height="600"
-          alt="Professor Bernard Kumi-Boateng in academic regalia"
+          width="1448"
+          height="1073"
+          alt="Professor Bernard Kumi-Boateng in a white shirt, gesturing during a discussion"
         />
         {credentials.map((item) => (
           <CredentialCard key={item.label} {...item} />
