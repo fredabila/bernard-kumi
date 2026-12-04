@@ -1456,12 +1456,12 @@ header .desktop-pages {
   }
   .hero .scene {
     display: grid;
-    width: min(94%, 490px);
+    grid-template-columns: 1fr;
+    width: min(calc(100% - 24px), 470px);
     height: auto;
-    margin: 14px auto 20px;
-    padding: 0;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    margin: 20px auto;
+    padding: min(43vw, 206px) 0 0;
+    gap: 9px;
   }
   .hero-brief {
     flex-direction: column;
@@ -1476,38 +1476,31 @@ header .desktop-pages {
     font-size: 22px;
   }
   .hero .scene .portrait {
-    position: static;
+    position: absolute;
+    inset: 0;
     transform: none;
-    grid-column: 1/-1;
-    grid-row: 1;
-    width: min(92vw, 440px);
+    width: min(100%, 440px);
     height: auto;
-    justify-self: center;
-    mask-image: linear-gradient(black 84%, transparent);
+    margin-inline: auto;
+    mask-image: linear-gradient(black 78%, transparent);
   }
   .hero .scene .card {
+    position: relative;
     inset: auto;
-    align-self: stretch;
-    justify-self: stretch;
-    width: auto;
-    max-width: none;
+    grid-column: 1;
+    width: fit-content;
+    max-width: 59%;
     margin: 0;
-    grid-column: auto;
-    padding: 8px;
-    gap: 6px;
+    padding: 8px 11px;
+    gap: 7px;
+    justify-self: start;
+    background-color: rgb(255 253 246 / 85%);
   }
-  .hero .scene .appointment,
-  .hero .scene .degree {
-    margin-top: -34px;
-    z-index: 1;
-  }
-  .hero .scene .fellow {
-    grid-column: 1/-1;
-    justify-self: center;
-  }
-  .hero .scene .card strong {
-    font-size: 18px;
-  }
+  .hero .scene .appointment { max-width: 48%; }
+  .hero .scene .degree { justify-self: end; }
+  .hero .scene .fellow { margin-inline-start: 4%; }
+  .hero .scene .card strong { font-size: clamp(17px, 4.3vw, 20px); }
+
 }
 .about-intro img {
   height: auto;
