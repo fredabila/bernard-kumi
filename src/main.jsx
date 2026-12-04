@@ -3,8 +3,8 @@ import { createRoot } from "react-dom/client";
 import * as Accordion from "@radix-ui/react-accordion";
 import {
   ArrowDown,
-  University,
-  GraduationCap,
+  Layers,
+  Map,
   Compass,
   Plus,
   X,
@@ -16,25 +16,24 @@ import "@fontsource/instrument-serif/latin-400.css";
 import "@fontsource/instrument-serif/latin-400-italic.css";
 import "./style.css";
 import ResearchArt from "./ResearchArt";
-import { Biography, Career, Footer } from "./Profile";
+import { Practice, Assignments, Footer } from "./Profile";
 
 const credentials = [
   {
     position: "appointment",
-    label: "Academic leadership",
-    title: "4th Vice Chancellor",
-    detail: "University of Mines and Technology",
-    Icon: University,
+    label: "Professional practice",
+    title: "Licensed surveyor",
+    Icon: Map,
   },
   {
     position: "degree",
-    label: "Doctorate",
-    title: "PhD in Geomatic Engineering",
-    Icon: GraduationCap,
+    label: "Field of work",
+    title: "Land access & compensation",
+    Icon: Layers,
   },
   {
     position: "fellow",
-    label: "Professional fellowship",
+    label: "Fellow",
     title: "Ghana Institution of Surveyors",
     Icon: Compass,
   },
@@ -42,24 +41,18 @@ const credentials = [
 const topics = [
   [
     "Land & surveying",
-    "How can surveyors use GPS positions with Ghana’s existing maps? In a 2020 paper, Kumi-Boateng and Yao Yevenyo Ziggah tested a method for converting satellite coordinates to the Ghana War Office 1926 reference system.",
-    "Coordinate transformation study",
-    "500",
+    "Cadastral surveys establish where land boundaries lie. Combined with mapping and compensation studies, they help project teams understand which parcels and land interests a proposed development affects.",
   ],
   [
-    "Environment & resources",
-    "Kumi-Boateng and Eric Stemn used Landsat 8 imagery to identify 221 clusters of artisanal and small-scale mining sites in Tarkwa-Nsuaem. Their 2020 study examined how close those sites were to rivers, forest reserves and settlements to help prioritise reclamation.",
-    "Tarkwa-Nsuaem mining study",
-    "501",
+    "Environmental assessment",
+    "Geospatial mapping and environmental assessments document conditions around a project site. His work covers mining landscapes, land-use change and electronic waste.",
   ],
   [
-    "Community development",
-    "His work includes resettlement planning and studies of how mining affects local livelihoods. A 2015 paper used geographic information systems to map non-monetary poverty across Ghana and identify communities facing several forms of deprivation.",
-    "Ghana poverty mapping study",
-    "33",
+    "Resettlement & livelihoods",
+    "Socio-economic baseline studies document how households use land and earn a living. This evidence informs compensation assessments and resettlement action plans.",
   ],
 ];
-const sections = ["Profile", "Research", "Career"];
+const sections = ["Services", "Assignments", "Practice"];
 function SectionMenu() {
   const menu = React.useRef(null);
   React.useEffect(() => {
@@ -171,7 +164,7 @@ function Header() {
           height="44"
         />
         <span>
-          Kumi-Boateng Bernard <small>Vice Chancellor · UMaT</small>
+          Kumi-Boateng Bernard <small>Geospatial consultancy</small>
         </span>
       </a>
       <SectionMenu />
@@ -198,13 +191,13 @@ function Hero() {
   return (
     <section className="hero" aria-labelledby="name">
       <div className="kicker">
-        <i /> Vice Chancellor · UMaT
+        <i /> Geospatial consultancy
       </div>
       <h1 id="name">
         Bernard <em>Kumi-Boateng</em>
       </h1>
       <p className="location">
-        Professor of Geomatic Engineering <span aria-hidden="true">/</span>{" "}
+        Land, environment & livelihoods <span aria-hidden="true">/</span>{" "}
         <MapPin size={14} /> Tarkwa, Ghana
       </p>
       <div className="scene">
@@ -219,8 +212,8 @@ function Hero() {
           <CredentialCard key={item.label} {...item} />
         ))}
       </div>
-      <a className="explore" href="#profile">
-        <ArrowDown size={14} /> Explore his profile
+      <a className="explore" href="#services">
+        <ArrowDown size={14} /> Explore consulting services
       </a>
     </section>
   );
@@ -230,13 +223,13 @@ const researchPlates = [
   { kind: "contours", caption: "Earth observation" },
   { kind: "settlement", caption: "Settlement planning" },
 ];
-function Research() {
+function Services() {
   const [selected, setSelected] = React.useState(topics[0][0]);
   return (
-    <section className="content research" id="research">
-      <small>Research</small>
+    <section className="content research" id="services">
+      <small>Consulting services</small>
       <h2>
-        Geospatial science <em>in practice</em>
+        Advice on land <em>and its use</em>
       </h2>
       <Accordion.Root
         className="research-gallery"
@@ -245,7 +238,7 @@ function Research() {
         value={selected}
         onValueChange={setSelected}
       >
-        {topics.map(([title, body, study, articleId], index) => (
+        {topics.map(([title, body], index) => (
           <Accordion.Item key={title} value={title} className="topic">
             <Accordion.Header asChild>
               <h3>
@@ -260,15 +253,6 @@ function Research() {
             </Accordion.Header>
             <Accordion.Content>
               <p>{body}</p>
-              <a
-                className="study-link"
-                href={
-                  "https://journals.umat.edu.gh/index.php/gmj/article/view/" +
-                  articleId
-                }
-              >
-                {study} ↗
-              </a>
             </Accordion.Content>
           </Accordion.Item>
         ))}
@@ -279,15 +263,15 @@ function Research() {
 function App() {
   return (
     <>
-      <a className="skip" href="#profile">
-        Skip to profile
+      <a className="skip" href="#services">
+        Skip to services
       </a>
       <Header />
       <main>
         <Hero />
-        <Biography />
-        <Research />
-        <Career />
+        <Services />
+        <Assignments />
+        <Practice />
       </main>
       <Footer sections={sections} />
     </>

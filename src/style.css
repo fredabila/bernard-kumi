@@ -419,11 +419,11 @@ body {
 .hero {
   border-bottom: 3px solid #ae863c;
 }
-#profile {
+.practice-profile {
   position: relative;
   isolation: isolate;
 }
-#profile::before {
+.practice-profile::before {
   content: "";
   position: absolute;
   inset: 8% 0;
@@ -433,7 +433,7 @@ body {
   pointer-events: none;
 }
 @media (max-width: 760px) {
-  #profile::before {
+  .practice-profile::before {
     background-position: right center;
     background-size: auto 68%;
   }
@@ -484,7 +484,7 @@ body {
   flex-wrap: wrap;
   justify-content: center;
 }
-#profile {
+.practice-profile {
   color: #faf5e7;
   background: #24251f;
   max-width: none;
@@ -492,19 +492,19 @@ body {
   border-block: 1px solid #8f7d53;
   align-items: center;
 }
-#profile::before {
+.practice-profile::before {
   background-position: 7% center;
   opacity: 0.075;
 }
-#profile em,
-#profile small {
+.practice-profile em,
+.practice-profile small {
   color: #dfc48a;
 }
-#profile p {
+.practice-profile p {
   color: #e7e3d7;
   line-height: 1.75;
 }
-#profile h2 {
+.practice-profile h2 {
   margin-bottom: 0;
 }
 .profile-story {
