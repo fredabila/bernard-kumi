@@ -1048,3 +1048,13 @@ body:has(.site-drawer[open]) {
     grid-template-columns: 1fr;
   }
 }
+
+.service-enquiry {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 1rem;
+  color: #695224;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

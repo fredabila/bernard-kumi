@@ -63,7 +63,7 @@ export function Practice() {
     </section>
   );
 }
-export function Footer({ sections }) {
+export function Footer({ sections, contactEmail }) {
   return (
     <footer className="site-footer">
       <div className="footer-main">
@@ -74,6 +74,7 @@ export function Footer({ sections }) {
             <strong>
               Professor Bernard <em>Kumi-Boateng</em>
             </strong>
+            <a href={"mailto:" + contactEmail}>{contactEmail}</a>
           </div>
         </div>
         <nav aria-label="Footer navigation">

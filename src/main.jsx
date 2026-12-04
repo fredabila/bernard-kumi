@@ -52,6 +52,8 @@ const topics = [
     "Socio-economic baseline studies document how households use land and earn a living. This evidence informs compensation assessments and resettlement action plans.",
   ],
 ];
+const contactEmail = "info@profkumiboateng.com";
+const contactHref = "mailto:" + contactEmail;
 const sections = ["Services", "Assignments", "Practice"];
 function SectionMenu() {
   const menu = React.useRef(null);
@@ -88,6 +90,7 @@ function SectionMenu() {
             {name}
           </a>
         ))}
+        <a href={contactHref}>Email enquiries</a>
       </nav>
     </details>
   );
@@ -147,6 +150,7 @@ function MobileDrawer() {
               <ArrowDown size={17} aria-hidden="true" />
             </a>
           ))}
+          <a href={contactHref} onClick={() => dialog.current.close()}>Email enquiries</a>
         </nav>
       </dialog>
     </>
@@ -257,6 +261,7 @@ function Services() {
           </Accordion.Item>
         ))}
       </Accordion.Root>
+      <a className="service-enquiry" href={contactHref}>Discuss a project by email</a>
     </section>
   );
 }
@@ -273,7 +278,7 @@ function App() {
         <Assignments />
         <Practice />
       </main>
-      <Footer sections={sections} />
+      <Footer sections={sections} contactEmail={contactEmail} />
     </>
   );
 }
